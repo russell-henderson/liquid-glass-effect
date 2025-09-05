@@ -1,0 +1,16 @@
+# Browserslist configuration
+# This defines which browsers to target when building CSS and JS.
+# Tools that respect this file include Autoprefixer, Babel, PostCSS, and ESLint plugins.
+
+# Production targets
+> 0.5%                    # Browsers with global usage > 0.5%
+last 2 versions            # Last 2 versions of each major browser
+not dead                   # Exclude browsers officially unsupported by vendors
+not op_mini all            # Exclude Opera Mini (doesn’t support filters/backdrop blur well)
+not ie <= 11               # Exclude Internet Explorer completely
+
+# Development targets (faster builds, latest browsers only)
+[development]
+last 1 chrome version
+last 1 firefox version
+last 1 safari version

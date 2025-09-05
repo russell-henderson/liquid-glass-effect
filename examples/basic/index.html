@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>lg-glass • basic example</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Demo CSS (uses the pseudo-element surface pattern) -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body>
+  <div class="page">
+    <div class="bg" aria-hidden="true"></div>
+
+    <main class="wrap" id="content">
+      <header class="header">
+        <h1>lg-glass basic example</h1>
+        <p class="muted">Default, soft, strong, and static filters. Toggle live to test repaint and motion preference.
+        </p>
+      </header>
+
+      <!-- Controls -->
+      <div class="controls" role="group" aria-label="Filter strength">
+        <button class="btn is-active" data-filter="glass-distortion" aria-pressed="true">Default</button>
+        <button class="btn" data-filter="glass-distortion-soft" aria-pressed="false">Soft</button>
+        <button class="btn" data-filter="glass-distortion-strong" aria-pressed="false">Strong</button>
+        <button class="btn" data-filter="glass-distortion-static" aria-pressed="false">Static</button>
+      </div>
+
+      <!-- Cards -->
+      <section class="grid" aria-label="cards">
+        <article class="card glass-effect lg-rounded-lg lg-blur-lg col-4">
+          <span class="badge">default</span>
+          <div class="glass-content">
+            <h2>Glass panel</h2>
+            <p>Refraction and blur create a glass feel over the color field background.</p>
+          </div>
+        </article>
+
+        <article class="card glass-effect glass-soft lg-rounded-lg lg-blur-md col-4">
+          <span class="badge">soft</span>
+          <div class="glass-content">
+            <h2>Soft refraction</h2>
+            <p>Lower scale and fewer octaves. Good for buttons and small chips.</p>
+          </div>
+        </article>
+
+        <article class="card glass-effect glass-strong lg-rounded-lg lg-blur-xl col-4">
+          <span class="badge">strong</span>
+          <div class="glass-content">
+            <h2>Strong refraction</h2>
+            <p>Use on larger hero panels. Verify readability of text and icons.</p>
+          </div>
+        </article>
+      </section>
+
+      <p class="muted">Tip: try system dark mode and reduced motion to see the fallbacks.</p>
+    </main>
+  </div>
+
+  <!-- Demo JS -->
+  <script src="./assets/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,206 @@
+/* ================================
+   lg-glass • basic demo stylesheet
+   ================================ */
+
+/* Global tokens for the demo page */
+:root{
+  --bg-overlay: rgba(0,0,0,0.35);
+  --text: #e6e8ec;
+  --text-strong: #0f172a;
+
+  /* lg-glass variables (project-wide defaults) */
+  --lg-blur: 14px;
+  --lg-radius: 16px;
+  --lg-tint: rgba(255,255,255,0.18);
+  --lg-tint2: rgba(255,255,255,0.08);
+  --lg-border: rgba(255,255,255,0.25);
+  --lg-shadow: 0 8px 30px rgba(0,0,0,0.25);
+
+  /* IMPORTANT: path is relative to this CSS file */
+  --lg-filter: url('../svg/glass-displacement.svg#glass-distortion');
+}
+
+/* Base page layout */
+html,body{
+  height:100%;
+  margin:0;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  background:#0b1220;
+  color:var(--text);
+}
+.page{
+  min-height:100%;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Background gradients */
+.bg{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(40% 50% at 20% 20%, #2f63ff 0%, rgba(47,99,255,0) 70%),
+    radial-gradient(40% 50% at 80% 30%, #00e3b2 0%, rgba(0,227,178,0) 70%),
+    radial-gradient(35% 45% at 40% 80%, #8a5cff 0%, rgba(138,92,255,0) 70%),
+    linear-gradient(#0b1220,#0b1220);
+  filter:saturate(1.1);
+}
+.bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--bg-overlay);
+}
+
+/* Wrapper and header */
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:1100px;
+  margin:0 auto;
+  padding:48px 20px 80px;
+  display:grid;
+  gap:24px;
+}
+.header{ text-align:center; margin-bottom:8px; }
+.header h1{ margin:0 0 8px; font-size:28px; letter-spacing:.5px; }
+
+/* Controls */
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+.btn{
+  cursor:pointer;
+  user-select:none;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.16);
+  color:#0b1220;
+  font-weight:600;
+  transition: transform .12s ease, box-shadow .12s ease;
+  text-shadow: 0 1px 0 rgba(255,255,255,.35);
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn:active{ transform: translateY(0); }
+.muted{ font-size:12px; opacity:.85; }
+
+/* Grid */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap:20px;
+}
+.col-4{ grid-column: span 12; }
+@media (min-width:720px){
+  .col-4{ grid-column: span 4; }
+}
+
+/* ================================
+   Glass card with surface layer
+   ================================ */
+
+/* Card container */
+.card{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* Visual glass */
+.glass-effect{
+  position:relative;
+  border-radius:var(--lg-radius);
+  overflow:hidden;                       /* clips edges for smoother outline */
+  background: linear-gradient(to bottom,var(--lg-tint),var(--lg-tint2));
+  -webkit-backdrop-filter: blur(var(--lg-blur));
+  backdrop-filter: blur(var(--lg-blur));
+  border:1px solid var(--lg-border);
+  box-shadow:var(--lg-shadow);
+}
+
+/* Filtered surface on pseudo element. Content stays sharp. */
+.glass-effect::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  filter: var(--lg-filter);              /* external SVG filter reference */
+  pointer-events:none;
+}
+
+/* Readable content layer */
+.glass-content{
+  position:relative;
+  z-index:1;
+  color: var(--text-strong);
+}
+
+/* Demo text styles */
+.card h2{ font-size:18px; margin:0; }
+.card p{ margin:0; color:#1f2937; }
+.badge{
+  display:inline-block;
+  font-size:12px;
+  line-height:1;
+  padding:6px 8px;
+  border-radius:999px;
+  background: rgba(255,255,255,.7);
+  color:#0b1220;
+}
+
+/* Utilities for radius and blur */
+.lg-rounded-sm{ --lg-radius:8px; }
+.lg-rounded-md{ --lg-radius:12px; }
+.lg-rounded-lg{ --lg-radius:20px; }
+.lg-rounded-xl{ --lg-radius:28px; }
+
+.lg-blur-sm{ --lg-blur:10px; }
+.lg-blur-md{ --lg-blur:14px; }
+.lg-blur-lg{ --lg-blur:18px; }
+.lg-blur-xl{ --lg-blur:24px; }
+
+/* Tint and border variants */
+.lg-tint-light{ --lg-tint:rgba(255,255,255,.16); --lg-tint2:rgba(255,255,255,.06); }
+.lg-tint-strong{ --lg-tint:rgba(255,255,255,.28); --lg-tint2:rgba(255,255,255,.14); }
+.lg-border-soft{ --lg-border:rgba(255,255,255,.18); }
+.lg-border-strong{ --lg-border:rgba(255,255,255,.35); }
+
+/* Variant classes switch the filter id via the variable.
+   Path remains relative to this CSS file. */
+.glass-soft{
+  --lg-filter: url('../svg/glass-displacement.svg#glass-distortion-soft');
+}
+.glass-strong{
+  --lg-filter: url('../svg/glass-displacement.svg#glass-distortion-strong');
+}
+.glass-static{
+  --lg-filter: url('../svg/glass-displacement.svg#glass-distortion-static');
+}
+
+/* Fallbacks and preferences */
+@supports not ((-webkit-backdrop-filter:blur(0)) or (backdrop-filter:blur(0))){
+  .glass-effect{ background: rgba(255,255,255,.12); }
+}
+
+/* Prefer lower motion: switch the filter variable to the static map */
+@media (prefers-reduced-motion: reduce){
+  .glass-effect{
+    --lg-filter: url('../svg/glass-displacement.svg#glass-distortion-static');
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Dark mode tuning */
+@media (prefers-color-scheme: dark){
+  .glass-effect{
+    --lg-tint: rgba(255,255,255,.10);
+    --lg-tint2: rgba(255,255,255,.04);
+    --lg-border: rgba(255,255,255,.18);
+    --lg-shadow: 0 10px 36px rgba(0,0,0,.45);
+  }
+}

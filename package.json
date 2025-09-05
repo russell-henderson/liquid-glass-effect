@@ -1,0 +1,61 @@
+{
+  "name": "lg-glass",
+  "version": "1.0.0",
+  "description": "A lightweight UI effect library that applies a liquid glass effect using CSS variables, SVG filters, and a Safari compatibility helper.",
+  "keywords": [
+    "glass",
+    "glassmorphism",
+    "liquid-glass",
+    "ui-effects",
+    "css",
+    "svg",
+    "blur",
+    "refraction"
+  ],
+  "author": "Russell Henderson <Russellhenderson@my.unt.edu>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/russell-henderson/lg-glass.git"
+  },
+  "bugs": {
+    "url": "https://github.com/russell-henderson/lg-glass/issues"
+  },
+  "homepage": "https://github.com/russell-henderson/lg-glass#readme",
+  "main": "dist/liquid-glass.min.js",
+  "module": "dist/liquid-glass.esm.js",
+  "style": "dist/liquid-glass.min.css",
+  "files": [
+    "dist/",
+    "src/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build:css": "postcss src/css/liquid-glass.css -o dist/liquid-glass.min.css --env production",
+    "build:js": "esbuild src/js/safari-compatibility.js --bundle --minify --outfile=dist/safari-compatibility.min.js",
+    "build": "npm run build:css && npm run build:js",
+    "lint:css": "stylelint 'src/**/*.css'",
+    "lint:js": "eslint 'src/**/*.js'",
+    "lint": "npm run lint:css && npm run lint:js",
+    "test": "echo \"No tests defined\" && exit 0",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "cssnano": "^6.0.3",
+    "eslint": "^9.11.0",
+    "esbuild": "^0.23.0",
+    "postcss": "^8.4.41",
+    "postcss-cli": "^11.0.0",
+    "stylelint": "^16.7.0",
+    "stylelint-config-standard": "^36.0.0",
+    "webhint": "^9.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}

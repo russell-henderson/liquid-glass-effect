@@ -1,0 +1,42 @@
+{
+  "connector": {
+    "name": "local"
+  },
+  "extends": [
+    "development",
+    "accessibility",
+    "progressive-web-apps",
+    "performance",
+    "compatibility"
+  ],
+  "formatters": [
+    "summary",
+    "stylish"
+  ],
+  "hints": {
+    "http-compression": "error",
+    "html-checker": "error",
+    "meta-charset-utf-8": "error",
+    "meta-viewport": "error",
+    "no-inline-styles": "warn",
+    "no-broken-links": [
+      "error",
+      {
+        "severity": "warning",
+        "timeout": 10
+      }
+    ],
+    "no-vulnerable-javascript-libraries": "error",
+    "axe/accessibility": "error",
+    "highest-available-document-mode": "off",
+    "http-cache": "off",
+    "https-only": "off",
+    "validate-set-cookie-header": "off"
+  },
+  "parsers": [
+    "babel-config",
+    "css",
+    "html",
+    "javascript"
+  ]
+}
